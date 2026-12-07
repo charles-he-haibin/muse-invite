@@ -25,6 +25,9 @@ h1 span{color:var(--accent)}
 .code-label{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.12em}
 .code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:2.8rem;font-weight:800;letter-spacing:.16em;color:#fff;margin:10px 0}
 .slots{display:inline-block;background:#12342e;color:var(--accent2);border:1px solid #1d5a4d;border-radius:999px;padding:4px 14px;font-size:.85rem}
+.copy-btn{margin-top:16px;background:#2a3152;color:#b9c6ff;border:1px solid #3d4778;border-radius:10px;padding:10px 24px;font-size:.95rem;font-weight:600;cursor:pointer;transition:.15s}
+.copy-btn:hover{background:#35406b;color:#fff}
+.copy-btn.done{background:#12342e;color:var(--accent2);border-color:#1d5a4d}
 .btn{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:1.05rem;padding:15px;border-radius:12px;margin:18px 0 6px}
 .btn:hover{filter:brightness(1.12)}
 h2{font-size:1.25rem;margin:26px 0 12px;color:#fff}
@@ -55,6 +58,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 0}
     <div class="code-label">Invite Code / 邀请码 / 推荐码</div>
     <div class="code">TFDS7Y</div>
     <div class="slots">30 / 30 名额可用 · 2026-12-07 更新</div>
+    <div><button class="copy-btn" id="copyBtn" type="button">复制邀请码 / Copy Code</button></div>
+    <div id="copyTip" style="color:var(--accent2);font-size:.85rem;margin-top:8px;min-height:1.2em"></div>
   </div>
   <a class="btn" href="https://muse.ai/join" target="_blank" rel="noopener">前往 Muse 注册 ↗</a>
 </div>
@@ -92,5 +97,21 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 0}
 
 <footer>个人分享页 · 非 Muse 官方网站 · 兑换以 Muse 应用内实际规则为准</footer>
 </div>
+<script>
+(function(){
+  var CODE='TFDS7Y', btn=document.getElementById('copyBtn'), tip=document.getElementById('copyTip');
+  function show(msg){tip.textContent=msg;btn.textContent='已复制 / Copied';btn.classList.add('done');setTimeout(function(){tip.textContent='';btn.textContent='复制邀请码 / Copy Code';btn.classList.remove('done');},2500);}
+  btn.addEventListener('click',function(){
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(CODE).then(function(){show('已复制到剪贴板');}).catch(fallback);
+    }else{fallback();}
+  });
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=CODE;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy')?show('已复制到剪贴板'):show('复制失败，请手动复制：'+CODE);}catch(e){show('复制失败，请手动复制：'+CODE);}
+    document.body.removeChild(ta);
+  }
+})();
+</script>
 </body>
 </html>
